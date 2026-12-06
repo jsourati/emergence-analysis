@@ -5,6 +5,11 @@ Web of Science (WoS) data set. **Data files are not included**.
 
 ---
 
+## Requirements
+
+The required python packages and their versions with which our package was developed and tested are reported in the file requirements.txt. There is no need for installation. Please simply download the package, and run the data pre-processing and the main emergence scoring file as explained below.
+
+
 ## Data
 
 This package runs on the embeddings computed from running the [expert-aware deepwalk algorithm](https://github.com/jsourati/accelerate-discoveries)
