@@ -79,7 +79,9 @@ def topicwise_selection(args):
         top_subfields = wos_subfields[wos_subfields['fields'].str.contains(top)]['subfields'].tolist()
         one_tcd = {}
         for y in range(yr-5, yr+1):
+            # restricting to subfields of the current topic indicated by "top"
             df = topic_cnts_dict[y][topic_cnts_dict[y].subject.isin(top_subfields)]
+            # for each keyword, consider counts coming from all its subfields
             one_tcd[y] = df.groupby('keyword')['count'].aggregate(sum).reset_index()
 
         top_stats = {'total': len(one_tcd[yr])}
@@ -91,6 +93,14 @@ def topicwise_selection(args):
                 json.dump(stats, f, indent=4)
             continue
         
+        # creating the areas 
+        # ------------------
+        # seeds are the central keywords in the areas = unique keywords existing for this topic and this year
+        #                                                      AND are also assigned an embedding based on the 
+        #                                                      deepwalk algorithm
+        #
+        # but when creating the areas, we consider all keywords visited in that year regardless of their topic
+        # (based on the way we implemented `get_areas` method of EKA class
         ukws = one_tcd[yr].keyword.values 
         seeds = eka.key_df[eka.key_df.Keyword.isin(ukws)].Keyword.values 
         eka.get_areas(seeds)

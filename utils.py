@@ -51,18 +51,15 @@ class EKA(object):
         We have only loaded the embedding of the current year so far.'''
 
         self.key_dfs = {'t': self.key_df}
-        with open(os.path.join(self.base_path, f"{self.yr}/distances.pkl"), 'rb') as f:
-            self.dist_dfs = {'t': pickle.load(f)}
+        self.dist_dfs = {'t': pd.read_pickle(os.path.join(self.base_path, f"{self.yr}/distances.pkl"))}
             
         for i in range(1,m+1):
             
             embkw_path = os.path.join(self.base_path, f"{self.yr-i}/embeddings.pkl")
-            with open(embkw_path, 'rb') as f:
-                self.key_dfs[f't-{i}'] = pickle.load(f)
+            self.key_dfs[f't-{i}'] = pd.read_pickle(embkw_path)
                 
             dist_path = os.path.join(self.base_path, f"{self.yr-i}/distances.pkl")
-            with open(dist_path, 'rb') as f:
-                self.dist_dfs[f't-{i}'] = pickle.load(f)
+            self.dist_dfs[f't-{i}'] = pd.read_pickle(dist_path)
 
 
 
